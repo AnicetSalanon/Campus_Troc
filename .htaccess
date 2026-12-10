@@ -1,0 +1,6 @@
+# Fait par : Tout le groupe (fichier commun)
+# Pas de liste des fichiers dans les dossiers
+Options -Indexes
+
+# Point d'entrée unique du site (MVC) : toutes les pages passent par index.php
+DirectoryIndex index.php

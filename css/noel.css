@@ -1,0 +1,151 @@
+/* Fait par : Tout le groupe (fichier commun) */
+/* =========================================================
+   Campus Troc – décor de Noël
+   Chargé seulement si DECOR_NOEL vaut true dans config.php.
+   Pour retirer le décor après les fêtes : define('DECOR_NOEL', false);
+   Le décor ne change ni la mise en page ni les couleurs des textes et boutons.
+   ========================================================= */
+
+:root {
+    --noel-rouge: #c62828;
+    --noel-rouge-fonce: #8e1b1b;
+    --noel-or: #f2b705;
+    --noel-vert: #1b7f3b;
+}
+
+/* ---------- Guirlande lumineuse sous l'en-tête ---------- */
+
+.noel .entete {
+    position: relative;
+    padding-bottom: 26px;
+}
+
+.noel .entete::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 4px;
+    height: 16px;
+    pointer-events: none;
+    /* Le fil (vague) puis les ampoules de 4 couleurs, répétées tous les 120 px */
+    background:
+        radial-gradient(circle at 15px 11px, var(--noel-rouge) 0 5px, transparent 6px),
+        radial-gradient(circle at 45px 11px, var(--noel-or) 0 5px, transparent 6px),
+        radial-gradient(circle at 75px 11px, var(--noel-vert) 0 5px, transparent 6px),
+        radial-gradient(circle at 105px 11px, #1e88e5 0 5px, transparent 6px),
+        radial-gradient(ellipse 18px 6px at 15px 2px, transparent 4px, #4a4a4a 5px, transparent 6px);
+    background-size: 120px 16px, 120px 16px, 120px 16px, 120px 16px, 30px 16px;
+    background-repeat: repeat-x;
+    animation: noel-scintille 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes noel-scintille {
+    from { filter: brightness(0.85); }
+    to   { filter: brightness(1.25) drop-shadow(0 0 3px rgba(242, 183, 5, 0.8)); }
+}
+
+/* ---------- Bonnet de Noël sur le logo ---------- */
+
+.noel .logo-icone {
+    position: relative;
+    overflow: visible;
+}
+
+/* Le bonnet rouge */
+.noel .logo-icone::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 6px;
+    width: 32px;
+    height: 18px;
+    background: var(--noel-rouge);
+    border-radius: 18px 18px 2px 2px;
+    transform: rotate(-12deg);
+    box-shadow: inset 0 -5px 0 #ffffff;   /* bord blanc */
+}
+
+/* Le pompon */
+.noel .logo-icone::after {
+    content: "";
+    position: absolute;
+    top: -18px;
+    left: 32px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 0 1px #e6e6e6;
+}
+
+/* ---------- Message de fêtes ---------- */
+
+.noel-message {
+    margin: 0;
+    padding: 8px 46px;
+    background: linear-gradient(90deg, var(--noel-rouge-fonce), var(--noel-rouge), var(--noel-rouge-fonce));
+    color: #ffffff;
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+/* ---------- Bandeau de l'accueil : flocons en fond ---------- */
+
+.noel .bandeau {
+    background-color: var(--vert);
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.35) 0 2px, transparent 3px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.2) 0 1.5px, transparent 2.5px);
+    background-size: 46px 46px, 29px 29px;
+    background-position: 0 0, 13px 17px;
+    position: relative;
+}
+
+.noel .bandeau h1::after {
+    content: " \2744";   /* flocon */
+    font-weight: 400;
+}
+
+/* ---------- Pied de page ---------- */
+
+.noel .pied {
+    border-top: 4px solid var(--noel-rouge);
+}
+
+.noel .pied span:first-child::before {
+    content: "\1F384  ";   /* sapin */
+}
+
+/* ---------- Neige qui tombe (flocons créés par js/noel.js) ---------- */
+
+.noel-neige {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;   /* on peut cliquer à travers la neige */
+    overflow: hidden;
+    z-index: 50;
+}
+
+.noel-flocon {
+    position: absolute;
+    top: -20px;
+    color: #b9d4ea;   /* bleu très clair : visible sur le fond blanc comme sur le bandeau vert */
+    text-shadow: 0 0 2px rgba(255, 255, 255, 0.9);
+    user-select: none;
+    animation-name: noel-chute;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes noel-chute {
+    from { transform: translate(0, -20px) rotate(0deg); }
+    to   { transform: translate(40px, 105vh) rotate(360deg); }
+}
+
+/* Pas d'animation pour les personnes qui ont demandé moins de mouvement */
+@media (prefers-reduced-motion: reduce) {
+    .noel .entete::after { animation: none; }
+    .noel-neige { display: none; }
+}

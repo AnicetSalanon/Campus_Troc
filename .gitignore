@@ -1,0 +1,21 @@
+# Fait par : Tout le groupe (fichier commun)
+# Fichiers que Git ne doit PAS envoyer sur GitHub
+
+# Photos envoyées depuis le site (nommées id_xxxxxxxxxxxx.jpg) :
+# chacun a les siennes en local. On garde seulement les photos de test (id_1.jpg).
+uploads/annonces/*
+!uploads/annonces/.gitkeep
+!uploads/annonces/*_1.jpg
+
+# Scripts et archives temporaires de mise à jour
+_*.php
+*.tar
+*.zip
+
+# Fichiers de Windows, macOS et des éditeurs
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.log

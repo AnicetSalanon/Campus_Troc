@@ -1,0 +1,3 @@
+# Fait par : Tout le groupe (fichier commun)
+# Le code (modèles, vues, contrôleurs) ne s'ouvre jamais directement : tout passe par index.php
+Require all denied
